@@ -1,4 +1,23 @@
-const socket = io();
+const socket = io({
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    timeout: 20000
+});
+
+socket.on("connect", function() {
+    console.log("Socket connected:", socket.id);
+});
+
+socket.on("connect_error", function(error) {
+    console.error("Socket connection error:", error.message);
+    username.textContent = "Connection failed";
+});
+
+socket.on("disconnect", function(reason) {
+    console.log("Socket disconnected:", reason);
+    username.textContent = "Reconnecting...";
+});
 
 const messages = document.getElementById("messages");
 const username = document.getElementById("username");
