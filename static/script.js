@@ -1,73 +1,51 @@
-const socket = io({
-    transports: ["polling"],
-    upgrade: false,
-    reconnection: true
-});
-
-socket.on("connect", function() {
-    console.log("CONNECTED SUCCESSFULLY!");
-    username.textContent = "Connected";
-});
-
-socket.on("connect_error", function(error) {
-    console.log("CONNECTION ERROR:", error);
-});
-socket.on("connect", function() {
-    console.log("Socket connected:", socket.id);
-});
-
-socket.on("connect_error", function(error) {
-    console.error("Socket connection error:", error.message);
-    username.textContent = "Connection failed";
-});
-
-socket.on("disconnect", function(reason) {
-    console.log("Socket disconnected:", reason);
-    username.textContent = "Reconnecting...";
-});
-
-const messages = document.getElementById("messages");
 const username = document.getElementById("username");
 const onlineCount = document.getElementById("online-count");
-
+const messages = document.getElementById("messages");
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 
+const socket = io({
+    transports: ["polling"],
+    upgrade: false,
+    reconnection: true,
+    timeout: 20000
+});
 
-function scrollToBottom() {
-    messages.scrollTop = messages.scrollHeight;
-}
+socket.on("connect", () => {
+    console.log("CONNECTED:", socket.id);
+});
 
-
-// Random username received from server
-socket.on("welcome", function(data) {
+socket.on("welcome", (data) => {
     username.textContent = data.username;
 });
 
-
-// Online users
-socket.on("online_count", function(data) {
+socket.on("online_count", (data) => {
     onlineCount.textContent = data.count;
 });
 
-
-// Add system message
-socket.on("system_message", function(data) {
-
-    const div = document.createElement("div");
-
-    div.className = "system-message";
-    div.textContent = data.message;
-
-    messages.appendChild(div);
-
-    scrollToBottom();
+socket.on("connect_error", (error) => {
+    console.error("SOCKET ERROR:", error.message);
+    username.textContent = "Connection failed";
 });
 
+socket.on("disconnect", (reason) => {
+    console.log("Disconnected:", reason);
+    username.textContent = "Reconnecting...";
+});
 
-// Receive chat message
-socket.on("chat_message", function(data) {
+function addMessage(text, className) {
+    const div = document.createElement("div");
+    div.className = className;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
 
+socket.on("system_message", (data) => {
+    addMessage(data.message, "system-message");
+});
+
+socket.on("chat_message", (data) => {
     const box = document.createElement("div");
     box.className = "message";
 
@@ -83,43 +61,23 @@ socket.on("chat_message", function(data) {
     time.className = "time";
     time.textContent = data.time;
 
-    box.appendChild(name);
-    box.appendChild(text);
-    box.appendChild(time);
-
+    box.append(name, text, time);
     messages.appendChild(box);
 
-    scrollToBottom();
+    messages.scrollTop = messages.scrollHeight;
 });
 
+socket.on("error_message", (data) => {
+    alert(data.message);
+});
 
-// Send message
-form.addEventListener("submit", function(event) {
-
+form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const message = input.value.trim();
 
-    if (!message) {
-        return;
-    }
+    if (!message || !socket.connected) return;
 
-    socket.emit("send_message", {
-        message: message
-    });
-
+    socket.emit("send_message", { message });
     input.value = "";
-    input.focus();
-});
-
-
-// Server errors
-socket.on("error_message", function(data) {
-    alert(data.message);
-});
-
-
-// Connection status
-socket.on("connect_error", function() {
-    username.textContent = "Connection failed";
 });
