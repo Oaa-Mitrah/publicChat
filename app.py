@@ -8,7 +8,7 @@ from threading import Lock
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "change-this-to-a-long-random-secret"
 
-socketio = SocketIO(app, async_mode="threading", logger=True, engineio_logger=True)
+socketio = SocketIO(app, async_mode="threading", cors_allowed_origins="*")
 
 # Connected users
 users = {}
