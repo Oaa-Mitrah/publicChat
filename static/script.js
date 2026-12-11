@@ -1,10 +1,17 @@
 const socket = io({
-    reconnection: true,
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 1000,
-    timeout: 20000
+    transports: ["polling"],
+    upgrade: false,
+    reconnection: true
 });
 
+socket.on("connect", function() {
+    console.log("CONNECTED SUCCESSFULLY!");
+    username.textContent = "Connected";
+});
+
+socket.on("connect_error", function(error) {
+    console.log("CONNECTION ERROR:", error);
+});
 socket.on("connect", function() {
     console.log("Socket connected:", socket.id);
 });
