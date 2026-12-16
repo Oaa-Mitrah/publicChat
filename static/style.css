@@ -28,8 +28,7 @@ body {
     overflow: hidden;
 }
 
-/* Header */
-
+/* Header  */
 .header {
     padding: 20px;
     background: #243248;
@@ -39,25 +38,36 @@ body {
     gap: 10px;
 }
 
+
 .logo {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 2px;
 }
 
-.logo-icon {
-    background: #3984f6;
-    padding: 12px 16px;
-    border-radius: 10px;
+.logo span {
+    background: #aa3344;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.logo img {
+    background: #0d012c;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    padding: 3px 5px;
     font-weight: bold;
+    border: 1px solid white;
     font-size: 22px;
 }
 
-.logo h2 {
+.header-containt h2 {
     font-size: 20px;
 }
 
-.logo p {
+.header-containt p {
     color: #aab6c8;
     font-size: 12px;
     margin-top: 4px;
@@ -76,8 +86,7 @@ body {
     border-radius: 50%;
 }
 
-/* Chat info */
-
+/* Chat Info */
 .chat-info {
     padding: 15px 20px;
     border-bottom: 1px solid #344258;
@@ -93,18 +102,18 @@ body {
     margin-top: 5px;
 }
 
-.username {
+.chat-info .username {
     margin-top: 12px;
     font-size: 13px;
     color: #aab6c8;
 }
 
-.username strong {
+.chat-info .username strong {
     color: #65a5ff;
 }
 
-/* Messages */
 
+/* Messages */
 .messages {
     flex: 1;
     overflow-y: auto;
@@ -125,7 +134,7 @@ body {
 .message {
     background: #29384e;
     padding: 12px 15px;
-    border-radius: 10px;
+    border-radius: 0px 30px 0px 30px;
     max-width: 85%;
     align-self: flex-start;
     overflow-wrap: anywhere;
@@ -136,12 +145,6 @@ body {
     font-size: 12px;
     font-weight: bold;
     margin-bottom: 6px;
-}
-
-.message .text {
-    font-size: 14px;
-    line-height: 1.5;
-    white-space: pre-wrap;
 }
 
 .message .time {
@@ -161,8 +164,7 @@ body {
     text-align: center;
 }
 
-/* Input */
-
+/* Input  */
 .chat-form {
     display: flex;
     gap: 10px;
@@ -194,7 +196,6 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
-
 .chat-form button:hover {
     background: #256bd4;
 }
@@ -202,10 +203,12 @@ body {
 footer {
     background: #243248;
     color: #9caabe;
-    text-align: center;
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 400;
     padding: 10px;
 }
+
+
 
 /* Mobile */
 
