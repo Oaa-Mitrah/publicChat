@@ -53,6 +53,7 @@ def handle_connect():
         count = len(users)
 
     emit("welcome", {"username": username})
+    emit("online_count", {"count": count})
 
     socketio.emit("system_message", {
         "message": f"{username} joined World Chat"
