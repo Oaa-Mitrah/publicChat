@@ -140,6 +140,19 @@ body {
     overflow-wrap: anywhere;
 }
 
+.message.mine {
+    align-self: flex-end;
+    background: #3984f6;
+}
+
+.message.mine .name {
+    color: #dbe8ff;
+}
+
+.message.mine time{
+    color: #dbe8ff;
+}
+
 .message .name {
     color: #65a5ff;
     font-size: 12px;
