@@ -1,8 +1,11 @@
+
 const username = document.getElementById("username");
 const onlineCount = document.getElementById("online-count");
 const messages = document.getElementById("messages");
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
+
+let myName = "";
 
 const socket = io({
     transports: ["polling"],
@@ -16,6 +19,7 @@ socket.on("connect", () => {
 });
 
 socket.on("welcome", (data) => {
+    myName = data.username;
     username.textContent = data.username;
 });
 
@@ -48,6 +52,10 @@ socket.on("system_message", (data) => {
 socket.on("chat_message", (data) => {
     const box = document.createElement("div");
     box.className = "message";
+
+    if (data.username === myName) {
+        box.classList.add("mine");
+    }
 
     const name = document.createElement("div");
     name.className = "name";
