@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MEGA Analytics</title>
+        <link rel="stylesheet" href="static/home.css">
+    </head>
+    <body>
+        <!-- Header  -->
+        <header>
+            <div class="logo">
+                <img src="https://i.ibb.co/sJvLpsgh/1791259560417.jpg" alt="MEGA Logo">
+                <span>MEGA</span>
+            </div>
+            <nav class="navbar">
+                <a href="#">New</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </nav>
+        {% if session.get('user_id') %}
+
+            <div class="header-buttons">
+                <a href="/dashboard" class="login-btn">Profile</a>
+                <a href="/logout" class="signup-btn">Logout</a>
+            </div>
+            
+
+        {% else %}
+
+            <div class="header-buttons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="signup-btn">Register</a>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main>
+            <section class="hero">
+                <div class="hero-box">
+                    <h1>We are Here</h1>
+                    <h2>Enjoing our Life</h2>
+                    <p>We are starting our new project on this
+                    Are you this ? if not Then try once!
+                    We play togethor do you need?We can guide you.</p>
+                    <a href="/megachat" class="start-btn">Start Chat!</a>
+                </div>
+            </section>
+
+            <!-- New Update is runing -->
+            <div class="updates-section" id="updates">
+                <div class="section-top">
+                    <h2><spane>New</spane> Latest Update</h2>
+                    <p>Current Update is good and in this new update in <span class="highlight">Game came a New Map</span> with
+                    high diiculty.</p>
+                </div>
+                <div class="update-card">
+                    <!-- Images Link  -->
+                    <div class="update-image">
+                        <img src="https://i.ibb.co/wZ3y274C/file-00000000cef882088e2268038c484d6f.png" alt="Website update">
+                        <span class="update-label">NEW UPDATE</span>
+                    </div>
+                    <!-- ABOUTE Updates  -->
+                    <div class="update-content">
+                        <span class="update-date">1 January 2027 New Year</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPDATE 2 VIDEO  -->
+            <div class="update-card">
+                <div class="update-video">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+                    title="MEGA Update Video"
+                    allowfullscreen></iframe> 
+                </div>
+                <div class="update-content">
+                    <span class="update-date">VIDEO UPDATE</span>
+                    <h3>Watch Our Latest Video</h3>
+                    <p>Watch our latest announcement and discover what's New
+                        on our platform.
+                    </p>
+                    <a href="https://youtube.com/"
+                    target="_blank" class="update-link">Watch Video <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </main>
+
+        
+        <!-- Footer  -->
+         <footer>
+            <p>Copyright 2026 My Website</p>
+         </footer>
+    </body>
+</html>
+
+
+
+
